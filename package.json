@@ -15,7 +15,7 @@
   "dependencies": {
     "@ctrl/plex": "^8.0.0",
     "@iconify-json/lucide": "^1.2.0",
-    "@nuxt/ui": "^4.11.0",
+    "@nuxt/ui": "^4.13.1",
     "consola": "^3.4.0",
     "croner": "^11.0.0",
     "nuxt": "^4.5.0",
