@@ -12,7 +12,9 @@ async function getPlayedMedia(type: LibraryType) {
     const { data } = await tautulliRequest('get_library_media_info', {
         section_id: library.section_id,
         length: library.count,
-        order_column: 'last_played'
+        order_column: 'last_played',
+        // the media info table is a cache: when plex re-keys items it keeps the dead keys and the collection PUT 400s
+        refresh: 'true'
     });
 
     return data.filter(media => media.last_played);
