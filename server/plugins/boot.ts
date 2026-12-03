@@ -1,8 +1,11 @@
 import { Cron } from 'croner';
-import { fetch } from 'undici';
+import { Agent, fetch, setGlobalDispatcher } from 'undici';
 
 // node 24's bundled undici 7 dies with assert(!this.paused) when an upstream closes mid-body (nodejs/undici#5360),
 // and everything (arr/tautulli JSON, @ctrl/plex, the art proxy) goes through global fetch. undici 8 has the fix.
+// the bug is in the connection parser, which lives in the dispatcher: all undici copies share one global dispatcher
+// (Symbol.for), and the bundle touches globalThis.fetch before this runs, so node's 7 had already claimed it
+setGlobalDispatcher(new Agent());
 globalThis.fetch = fetch as unknown as typeof globalThis.fetch;
 
 export default defineNitroPlugin(async () => {
