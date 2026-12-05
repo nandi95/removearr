@@ -86,9 +86,3 @@ export interface Snooze {
 export type ActivityEvent
     = | { type: 'sync'; at: string; run: SyncRun }
         | { type: 'deletion'; at: string; deletion: Deletion };
-
-export interface LibraryResponse extends Library {
-    lastSync: SyncRun | null;
-    nextRun: string | null;
-    deleteAfterDays: number;
-}

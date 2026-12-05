@@ -13,7 +13,6 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@ctrl/plex": "^8.0.0",
     "@iconify-json/lucide": "^1.2.0",
     "@nuxt/ui": "^4.11.0",
     "consola": "^3.4.0",

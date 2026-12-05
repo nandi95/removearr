@@ -6,8 +6,6 @@ const { keep, unkeep } = useLibrary();
 const toast = useToast();
 const loading = ref(false);
 
-const inDays = (days: number) => new Date(Date.now() + days * 86400_000).toISOString();
-
 async function run(action: () => Promise<void>, title: string) {
     loading.value = true;
     try {
@@ -22,11 +20,7 @@ async function run(action: () => Promise<void>, title: string) {
 
 const items = computed(() => props.candidate.status === 'snoozed'
     ? [{ label: 'Stop keeping', icon: 'i-lucide-bookmark-x', onSelect: async () => run(async () => unkeep(props.candidate), 'Back in review') }]
-    : [
-            { label: 'Keep 30 days', icon: 'i-lucide-calendar-clock', onSelect: async () => run(async () => keep(props.candidate, inDays(30)), 'Kept for 30 days') },
-            { label: 'Keep 90 days', icon: 'i-lucide-calendar-clock', onSelect: async () => run(async () => keep(props.candidate, inDays(90)), 'Kept for 90 days') },
-            { label: 'Keep forever', icon: 'i-lucide-bookmark', onSelect: async () => run(async () => keep(props.candidate, null), 'Kept forever') }
-        ]);
+    : keepOptions().map(o => ({ label: o.label, icon: o.icon, onSelect: async () => run(async () => keep(props.candidate, o.until), o.done) })));
 </script>
 
 <template>

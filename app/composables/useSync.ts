@@ -1,5 +1,3 @@
-import type { SyncRun } from '#shared/types';
-
 export function useSync() {
     const syncing = useState('syncing', () => false);
     const toast = useToast();
@@ -9,7 +7,7 @@ export function useSync() {
         if (syncing.value) return;
         syncing.value = true;
         try {
-            const run = await $fetch<SyncRun>('/api/sync', { method: 'POST' });
+            const run = await $fetch('/api/sync', { method: 'POST' });
             if (run.ok) {
                 toast.add({
                     title: 'Sync complete',

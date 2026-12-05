@@ -1,4 +1,4 @@
-import type { Kind, LibraryMovie, LibraryResponse, LibrarySeason, LibrarySeries, Status } from '#shared/types';
+import type { Kind, LibraryMovie, LibrarySeason, LibrarySeries, Status } from '#shared/types';
 
 /** One reviewable thing: a movie or a single season. */
 export interface Candidate {
@@ -15,9 +15,6 @@ export interface Candidate {
     status: Status;
 }
 
-const RANK: Record<Status, number> = { keep: 0, snoozed: 1, soon: 2, deletable: 3 };
-const worst = (statuses: Status[]) => statuses.reduce<Status>((acc, s) => RANK[s] > RANK[acc] ? s : acc, 'keep');
-
 export const movieCandidate = (m: LibraryMovie): Candidate => ({
     key: `movie:${m.id}`, kind: 'movie', id: m.id, seasonNumber: null, title: m.title, year: m.year, size: m.size,
     lastActivity: m.lastPlayed, requestedBy: m.requestedBy, watchedBy: m.watchedBy, status: m.status
@@ -31,7 +28,7 @@ export const seasonCandidate = (s: LibrarySeries, season: LibrarySeason): Candid
 
 export function useLibrary() {
     // deep: local mutations after deletes/snoozes must be reactive
-    const fetch = useFetch<LibraryResponse>('/api/library', { key: 'library', lazy: true, deep: true });
+    const fetch = useFetch('/api/library', { key: 'library', lazy: true, deep: true });
     const { data } = fetch;
 
     const movies = computed(() => data.value?.movies ?? []);
@@ -100,6 +97,14 @@ export function useLibrary() {
 
     return { ...fetch, movies, series, candidates, totals, deleteOne, keep, unkeep };
 }
+
+const inDays = (days: number) => new Date(Date.now() + days * 86400_000).toISOString();
+/** Snooze choices: until an ISO date, or forever with null. */
+export const keepOptions = () => [
+    { label: 'Keep 30 days', done: 'Kept for 30 days', icon: 'i-lucide-calendar-clock', until: inDays(30) },
+    { label: 'Keep 90 days', done: 'Kept for 90 days', icon: 'i-lucide-calendar-clock', until: inDays(90) },
+    { label: 'Keep forever', done: 'Kept forever', icon: 'i-lucide-bookmark', until: null }
+];
 
 /** The item currently open in the detail slideover, shared across the app. */
 export const useSelected = () => useState<{ kind: Kind; id: number } | null>('selected', () => null);

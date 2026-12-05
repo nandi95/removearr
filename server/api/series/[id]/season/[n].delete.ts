@@ -9,11 +9,10 @@ export default defineEventHandler(async event => {
     if (!season) throw createError({ statusCode: 404, message: `Season ${seasonNumber} not found` });
 
     await deleteSeason(series, seasonNumber);
-    const tag = tags.find(t => t.seriesIds.includes(id));
     await Promise.all([
         recordDeletion({
             kind: 'series', arrId: id, title: series.title, year: series.year, seasonNumber,
-            sizeBytes: season.statistics.sizeOnDisk, requestedBy: tag ? stripTagPrefix(tag.label) : null
+            sizeBytes: season.statistics.sizeOnDisk, requestedBy: requester(tags.filter(t => t.seriesIds.includes(id)))
         }),
         deleteSnooze('series', id, seasonNumber)
     ]);

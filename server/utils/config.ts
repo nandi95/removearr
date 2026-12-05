@@ -12,9 +12,7 @@ export const config = {
     seerrApiKey: required('SEER_API_KEY'),
     plexUrl: required('PLEX_URL'),
     plexServerId: required('PLEX_SERVER_ID'),
-    plexServerName: required('PLEX_SERVER_NAME'),
-    plexEmail: required('PLEX_EMAIL'),
-    plexPassword: required('PLEX_PASSWORD'),
+    plexToken: required('PLEX_TOKEN'),
     /** 32+ random chars, seals the login cookie */
     sessionSecret: required('SESSION_SECRET'),
     /* eslint-disable @typescript-eslint/prefer-nullish-coalescing -- empty env values must fall back too */

@@ -2,7 +2,6 @@ export type LibraryType = 'show' | 'movie';
 
 export interface TautulliLibrary {
     section_id: string;
-    section_name: string;
     section_type: LibraryType;
     count: string;
 }
@@ -23,7 +22,6 @@ export interface History {
     media_index: number;
     parent_media_index: number;
     rating_key: number;
-    started: number;
     stopped: number;
     watched_status: 0 | 1 | number;
     title: string;
@@ -34,7 +32,7 @@ export interface History {
 export type CommandToOutput = {
     get_libraries: TautulliLibrary[];
     get_library_media_info: { data: Media[] };
-    get_history: { data: History[]; recordsFiltered: number; recordsTotal: number };
+    get_history: { data: History[] };
 };
 
 export type TautulliCommand = keyof CommandToOutput;

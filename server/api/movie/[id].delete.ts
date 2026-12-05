@@ -9,7 +9,7 @@ export default defineEventHandler(async event => {
         recordDeletion({
             kind: 'movie', arrId: id, title: movie.title, year: movie.year, seasonNumber: null,
             sizeBytes: movie.statistics.sizeOnDisk,
-            requestedBy: tags.find(t => t.movieIds.includes(id)) ? stripTagPrefix(tags.find(t => t.movieIds.includes(id))!.label) : null
+            requestedBy: requester(tags.filter(t => t.movieIds.includes(id)))
         }),
         deleteSnooze('movie', id)
     ]);

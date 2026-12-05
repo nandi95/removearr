@@ -73,12 +73,7 @@ async function keepPicked(until: string | null) {
         keeping.value = false;
     }
 }
-const inDays = (days: number) => new Date(Date.now() + days * 86400_000).toISOString();
-const keepItems = [
-    { label: 'Keep 30 days', icon: 'i-lucide-calendar-clock', onSelect: async () => keepPicked(inDays(30)) },
-    { label: 'Keep 90 days', icon: 'i-lucide-calendar-clock', onSelect: async () => keepPicked(inDays(90)) },
-    { label: 'Keep forever', icon: 'i-lucide-bookmark', onSelect: async () => keepPicked(null) }
-];
+const keepItems = keepOptions().map(o => ({ label: o.label, icon: o.icon, onSelect: async () => keepPicked(o.until) }));
 
 const columns: TableColumn<Candidate>[] = [
     { id: 'select', meta: { class: { th: 'w-10', td: 'w-10' } } },

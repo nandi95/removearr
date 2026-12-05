@@ -1,7 +1,5 @@
 export interface SeasonStatistics {
     episodeFileCount: number;
-    episodeCount: number;
-    totalEpisodeCount: number;
     sizeOnDisk: number;
     nextAiring?: string;
 }
@@ -17,9 +15,7 @@ export interface Series {
     title: string;
     tvdbId: number;
     year: number;
-    path: string;
     added: string;
-    tags: number[];
     seasons: Season[];
 }
 
@@ -33,6 +29,4 @@ export interface EpisodeFile {
     id: number;
     seriesId: number;
     seasonNumber: number;
-    path: string;
-    size: number;
 }

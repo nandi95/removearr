@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { ActivityEvent, SyncRun } from '#shared/types';
+import type { ActivityEvent } from '#shared/types';
 
 useHead({ title: 'Activity' });
 
-const { data, status } = useFetch<{ events: ActivityEvent[]; freedBytes: number; runs: SyncRun[] }>('/api/activity', { key: 'activity-full', query: { limit: 200 }, lazy: true });
+const { data, status } = useFetch('/api/activity', { key: 'activity-full', query: { limit: 200 }, lazy: true });
 
 const filter = ref<'all' | 'deletion' | 'sync'>('all');
 const events = computed(() => (data.value?.events ?? []).filter(e => filter.value === 'all' || e.type === filter.value));

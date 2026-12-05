@@ -52,9 +52,7 @@ services:
       SEER_URL: http://seerr:5055
       PLEX_URL: http://plex:32400
       PLEX_SERVER_ID: ${PLEX_SERVER_ID}
-      PLEX_SERVER_NAME: ${PLEX_SERVER_NAME}
-      PLEX_EMAIL: ${PLEX_EMAIL}
-      PLEX_PASSWORD: ${PLEX_PASSWORD}
+      PLEX_TOKEN: ${PLEX_TOKEN}
       SESSION_SECRET: ${REMOVEARR_SESSION_SECRET}   # openssl rand -hex 32
       TZ: Europe/London
     volumes:

@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import type { ActivityEvent, SyncRun } from '#shared/types';
-
 useHead({ title: 'Overview' });
 
 const { data, status, totals, movies, series } = useLibrary();
 const { syncing, sync } = useSync();
-const { data: activity } = useFetch<{ events: ActivityEvent[]; freedBytes: number; runs: SyncRun[] }>('/api/activity', { key: 'activity', query: { limit: 6 }, lazy: true });
+const { data: activity } = useFetch('/api/activity', { key: 'activity', query: { limit: 6 }, lazy: true });
 
 const sum = (items: { size: number }[]) => items.reduce((acc, i) => acc + i.size, 0);
 

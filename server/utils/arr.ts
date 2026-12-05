@@ -42,10 +42,10 @@ export async function deleteSeason(series: Series, seasonNumber: number) {
 
     // unmonitor so sonarr does not redownload it
     season.monitored = false;
-    await sonarrRequest(`series/${series.id}`, { method: 'PUT', body: JSON.stringify(series) });
+    await sonarrRequest(`series/${series.id}`, { method: 'PUT', body: series });
 
     await sonarrRequest('episodefile/bulk', {
         method: 'DELETE',
-        body: JSON.stringify({ episodeFileIds: files.filter(f => f.seasonNumber === seasonNumber).map(f => f.id) })
+        body: { episodeFileIds: files.filter(f => f.seasonNumber === seasonNumber).map(f => f.id) }
     });
 }

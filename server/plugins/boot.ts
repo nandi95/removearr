@@ -15,8 +15,8 @@ export default defineNitroPlugin(async () => {
         log.error('cannot open sqlite database', e);
         process.exit(1);
     });
-    scheduler.job = new Cron(config.cronSchedule, () => {
-        runTask('sync');
+    scheduler.job = new Cron(config.cronSchedule, async () => {
+        await runSync();
     });
     log.info(`sync scheduled "${config.cronSchedule}", next run ${nextRun()}`);
 });

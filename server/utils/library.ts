@@ -20,7 +20,7 @@ async function getPlayedMedia(type: LibraryType) {
     return data.filter(media => media.last_played);
 }
 
-const requester = (tags: { label: string }[] | undefined) => tags?.[0] ? stripTagPrefix(tags[0].label) : null;
+export const requester = (tags: { label: string }[] | undefined) => tags?.[0] ? stripTagPrefix(tags[0].label) : null;
 
 /** Everything the UI and the sync need, joined from Radarr, Sonarr and Tautulli, with a status per item. */
 export async function getLibrary(): Promise<Library> {

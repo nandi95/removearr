@@ -1,4 +1,5 @@
 import type { Library, LibraryMovie, LibrarySeason, LibrarySeries, Snooze, Status } from '#shared/types';
+import { worst } from '../../shared/utils/status';
 
 // pure module: no runtime imports so it stays unit-testable outside Nitro
 
@@ -11,9 +12,6 @@ export interface RawLibrary {
     movies: Raw<LibraryMovie>[];
     series: (Omit<LibrarySeries, 'status' | 'seasons'> & { seasons: Raw<LibrarySeason>[] })[];
 }
-
-const RANK: Record<Status, number> = { keep: 0, snoozed: 1, soon: 2, deletable: 3 };
-const worst = (statuses: Status[]) => statuses.reduce<Status>((acc, s) => RANK[s] > RANK[acc] ? s : acc, 'keep');
 
 function idleStatus(lastActivity: number | null, requester: string | null, watchers: string[], days: number, now: number): Status {
     if (!lastActivity || !requester || !watchers.some(user => norm(user) === norm(requester))) return 'keep';

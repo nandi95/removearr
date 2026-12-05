@@ -7,7 +7,7 @@ export default defineNuxtConfig({
     compatibilityDate: '2026-09-01',
     nitro: {
         preset: 'node-server',
-        experimental: { tasks: true, database: true },
+        experimental: { database: true },
         // node:sqlite via db0, zero native deps; file lands in {cwd}/.data/removearr.sqlite
         database: { default: { connector: 'node-sqlite', options: { name: 'removearr' } } }
     },
@@ -19,8 +19,7 @@ export default defineNuxtConfig({
                 semi: true,
                 commaDangle: 'never',
                 quotes: 'single',
-                quoteProps: 'as-needed',
-                arrowParens: true
+                quoteProps: 'as-needed'
             }
         }
     }
