@@ -7,7 +7,7 @@ finished watching and nobody has touched for a while, then letting you delete it
 
 ## How it works
 
-- Every night (`CRON_SCHEDULE`) RemoveArr joins Radarr, Sonarr and Tautulli history and marks each movie / season:
+- Every night (`CRON_SCHEDULE`) RemoveArr joins Radarr, Sonarr and your watch history (Tracearr or Tautulli) and marks each movie / season:
   - **Deletable** — the person who requested it (Radarr/Sonarr tag like `1-johndoe`) fully watched it and it has been
     idle for `DELETE_AFTER_DAYS` (default 14).
   - **Leaving soon** — same, but only idle for half that.
@@ -18,7 +18,19 @@ finished watching and nobody has touched for a while, then letting you delete it
 - Deleting a season unmonitors it and removes its files; when nothing else of the series is on disk and no unaired season
   has a [Seerr](https://github.com/seerr-team/seerr) request, the whole series is removed from Sonarr.
 
-Requires Tautulli, Radarr, Sonarr, Seerr and Plex credentials — see [.env.example](./.env.example).
+Requires Radarr, Sonarr, Seerr and Plex credentials, plus [Tracearr](https://github.com/connorgallopo/tracearr) or
+Tautulli for watch history — see [.env.example](./.env.example).
+
+### Watch history source
+
+Set `TRACEARR_URL` + `TRACEARR_API_KEY` or `TAUTULLI_API_URL` + `TAUTULLI_API_KEY`. If both are set, Tracearr is used.
+
+With Tracearr:
+
+- It only knows plays since it was installed. Run its Tautulli import (Settings > Import) first, otherwise everything
+  watched before that looks unwatched and is kept.
+- "Fully watched" follows Tracearr's watched threshold, and the last play is known to the day rather than the second.
+- Movies are matched on TMDB id and shows on TVDB id, so they need to be matched in Plex.
 
 ## Run with Docker
 
@@ -42,8 +54,8 @@ services:
     ports:
       - "8484:8484"
     environment:
-      TAUTULLI_API_KEY: ${TAUTULLI_API_KEY}
-      TAUTULLI_API_URL: http://tautulli:8181/api/v2
+      TRACEARR_API_KEY: ${TRACEARR_API_KEY}   # or TAUTULLI_API_KEY + TAUTULLI_API_URL
+      TRACEARR_URL: http://tracearr:3000
       RADARR_API_KEY: ${RADARR_API_KEY}
       RADARR_API_URL: http://radarr:7878/api/v3
       SONARR_API_KEY: ${SONARR_API_KEY}

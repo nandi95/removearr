@@ -1,9 +1,19 @@
 const missing: string[] = [];
 const required = (key: string) => process.env[key] ?? (missing.push(key), '');
+// eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing -- an empty value means not configured
+const optional = (key: string) => process.env[key] || '';
+
+const hasTracearr = !!(optional('TRACEARR_URL') && optional('TRACEARR_API_KEY'));
+const hasTautulli = !!(optional('TAUTULLI_API_URL') && optional('TAUTULLI_API_KEY'));
+if (!hasTracearr && !hasTautulli) missing.push('TRACEARR_URL + TRACEARR_API_KEY (or TAUTULLI_API_URL + TAUTULLI_API_KEY)');
 
 export const config = {
-    tautulliApiKey: required('TAUTULLI_API_KEY'),
-    tautulliUrl: required('TAUTULLI_API_URL'),
+    /** Where watch history comes from. Tracearr wins when both are configured. */
+    watchSource: (hasTracearr ? 'tracearr' : 'tautulli') as 'tracearr' | 'tautulli',
+    tracearrUrl: optional('TRACEARR_URL').replace(/\/+$/, ''),
+    tracearrApiKey: optional('TRACEARR_API_KEY'),
+    tautulliUrl: optional('TAUTULLI_API_URL'),
+    tautulliApiKey: optional('TAUTULLI_API_KEY'),
     radarrUrl: required('RADARR_API_URL'),
     radarrApiKey: required('RADARR_API_KEY'),
     sonarrUrl: required('SONARR_API_URL'),

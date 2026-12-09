@@ -7,7 +7,7 @@ export interface LibraryMovie {
     year: number;
     size: number;
     added: string;
-    /** Tautulli rating key, needed for the Plex collection sync. */
+    /** Plex rating key, needed for the Plex collection sync. */
     ratingKey: number | null;
     /** Unix seconds of the last play by anyone. */
     lastPlayed: number | null;

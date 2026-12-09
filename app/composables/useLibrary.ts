@@ -28,7 +28,8 @@ export const seasonCandidate = (s: LibrarySeries, season: LibrarySeason): Candid
 
 export function useLibrary() {
     // deep: local mutations after deletes/snoozes must be reactive
-    const fetch = useFetch('/api/library', { key: 'library', lazy: true, deep: true });
+    // defer: every component calling useLibrary() shares the request in flight instead of cancelling and refiring it
+    const fetch = useFetch('/api/library', { key: 'library', lazy: true, deep: true, dedupe: 'defer' });
     const { data } = fetch;
 
     const movies = computed(() => data.value?.movies ?? []);
@@ -91,8 +92,8 @@ export function useLibrary() {
 
     async function unkeep(c: Candidate) {
         await $fetch('/api/snooze', { method: 'DELETE', body: { kind: c.kind, id: c.id, seasonNumber: c.seasonNumber ?? -1 } });
-        // the underlying status is only known server side
-        await fetch.refresh();
+        // the underlying status is only known server side; cancel: a request already in flight predates the change
+        await fetch.refresh({ dedupe: 'cancel' });
     }
 
     return { ...fetch, movies, series, candidates, totals, deleteOne, keep, unkeep };

@@ -18,7 +18,7 @@ export function useSync() {
             } else {
                 toast.add({ title: 'Sync failed', description: run.error ?? undefined, icon: 'i-lucide-triangle-alert', color: 'error' });
             }
-            await Promise.all([refresh(), refreshNuxtData('activity')]);
+            await Promise.all([refresh({ dedupe: 'cancel' }), refreshNuxtData('activity')]);
         } catch (error: any) {
             toast.add({ title: 'Sync failed', description: error?.data?.message ?? String(error), color: 'error' });
         } finally {

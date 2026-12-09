@@ -1,6 +1,7 @@
 export interface Movie {
     id: number;
     title: string;
+    tmdbId: number;
     year: number;
     added: string;
     hasFile: boolean;

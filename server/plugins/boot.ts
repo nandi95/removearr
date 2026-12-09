@@ -18,5 +18,6 @@ export default defineNitroPlugin(async () => {
     scheduler.job = new Cron(config.cronSchedule, async () => {
         await runSync();
     });
+    log.info(`watch history from ${config.watchSource}`);
     log.info(`sync scheduled "${config.cronSchedule}", next run ${nextRun()}`);
 });

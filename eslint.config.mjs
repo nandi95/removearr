@@ -101,7 +101,7 @@ export default withNuxt(
             '@typescript-eslint/naming-convention': ['error',
                 { selector: 'default', format: ['camelCase'] },
                 { selector: 'variable', modifiers: ['const'], format: ['camelCase', 'PascalCase', 'UPPER_CASE'] },
-                // tautulli/radarr payloads are snake_case, http headers are Kebab-Case
+                // tautulli/tracearr payloads are snake_case, http headers are Kebab-Case
                 { selector: ['objectLiteralProperty', 'typeProperty'], format: ['camelCase', 'PascalCase', 'snake_case'] },
                 { selector: 'objectLiteralProperty', format: null, filter: { regex: '[^a-zA-Z0-9_]', match: true } },
                 { selector: 'typeLike', format: ['PascalCase'] },

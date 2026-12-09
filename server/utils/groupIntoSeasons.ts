@@ -1,19 +1,8 @@
 import type { History } from '../types/tautulli';
+import type { WatchedSeason } from '../types/watch';
+import { norm } from './computeCandidates';
 
-export type WatchedSeason = {
-    showTitle: string;
-    seasonNumber: number;
-    /**
-     * Unix timestamp of the most recent activity on the season,
-     * by anyone, watched in full or not.
-     */
-    lastActivity: number;
-    /**
-     * Distinct fully-watched episode numbers per user.
-     */
-    watchedEpisodesByUser: Record<string, Set<number>>;
-};
-
+/** Tautulli episode history → one entry per show season. */
 export default function groupIntoSeasons(histories: History[]): WatchedSeason[] {
     const seasons = new Map<string, WatchedSeason>();
 
@@ -21,7 +10,7 @@ export default function groupIntoSeasons(histories: History[]): WatchedSeason[] 
         const key = `${episode.grandparent_rating_key}-${episode.parent_media_index}`;
 
         const season = seasons.get(key) ?? {
-            showTitle: episode.grandparent_title,
+            showKey: norm(episode.grandparent_title),
             seasonNumber: episode.parent_media_index,
             lastActivity: 0,
             watchedEpisodesByUser: {}
