@@ -38,7 +38,7 @@ test('series takes the worst season status; season snooze is per season', () => 
     const raw: RawLibrary = {
         movies: [],
         series: [{
-            id: 7, title: 'The Wire', year: 2002, size: 3, added: '', lastPlayed: null, requestedBy: 'alice', watchedBy: ['alice'],
+            id: 7, tvdbId: 79126, title: 'The Wire', year: 2002, size: 3, added: '', lastPlayed: null, requestedBy: 'alice', watchedBy: ['alice'],
             seasons: [season(1, daysAgo(30)), season(2, daysAgo(8)), season(3, daysAgo(1))]
         }]
     };

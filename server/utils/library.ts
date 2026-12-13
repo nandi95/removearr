@@ -50,6 +50,7 @@ export async function getLibrary(): Promise<Library> {
 
             return {
                 id: show.id,
+                tvdbId: show.tvdbId,
                 title: show.title,
                 year: show.year,
                 size: seasons.reduce((acc, s) => acc + s.size, 0),

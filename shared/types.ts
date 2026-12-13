@@ -30,6 +30,8 @@ export interface LibrarySeason {
 
 export interface LibrarySeries {
     id: number;
+    /** Matched against the Plex show's guid for the Plex collection sync. */
+    tvdbId: number;
     title: string;
     year: number;
     size: number;
